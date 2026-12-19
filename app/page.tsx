@@ -29,7 +29,9 @@ export default function Chat() {
         }}
       >
         <input
-          className="fixed bottom-0 w-full max-w-md p-2 mb-8 border border-zinc-300 rounded shadow-xl text-black"
+          className="fixed bottom-0 w-full max-w-md p-2 mb-8 border border-zinc-300
+           rounded shadow-xl text-gray-500 focus:outline-none focus:ring-2 
+           focus:ring-blue-500 focus:border-blue-500"
           value={input}
           placeholder="Say something..."
           onChange={e => setInput(e.currentTarget.value)}
