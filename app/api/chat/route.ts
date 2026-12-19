@@ -6,9 +6,11 @@ import {
   toUIMessageStream,
 } from 'ai';
 import { groq } from '@ai-sdk/groq';
+// import { connectDB } from '@/lib/mongodb';
+import { saveChat } from '@/lib/chatSave';
 
 export async function POST(req: Request) {
-  const { messages }: { messages: UIMessage[] } = await req.json();
+  const { messages, id }: { messages: UIMessage[], id: string } = await req.json();
 
   const result = streamText({
     model: groq(process.env.GROQ_MODEL!),
@@ -16,6 +18,10 @@ export async function POST(req: Request) {
   });
 
   return createUIMessageStreamResponse({
-    stream: toUIMessageStream({ stream: result.stream }),
+    stream: toUIMessageStream({
+      stream: result.stream,
+      originalMessages: messages,
+      onEnd: async ({ messages }) => {await saveChat({ id, messages }); },
+    }),
   });
 }
