@@ -19,8 +19,8 @@ export default function Chat({
 
   return (
     <div className="flex flex-col w-full max-w-xl py-32 mx-auto px-16 stretch relative">
-      {messages.map(message => (
-        <div key={message.id} className="whitespace-pre-wrap mb-4 ">
+      {messages.map((message, index) => (
+        <div key={message.id || `msg-${index}`} className="whitespace-pre-wrap mb-4 ">
           {message.role === 'user' ? 'You: ' : 'AI: '}
           {message.parts.map((part, i) => {
             switch (part.type) {
