@@ -18,14 +18,25 @@ export default function Chat({
   });
 
   return (
-    <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
+    <div className="flex flex-col w-full max-w-xl py-32 mx-auto px-16 stretch relative">
       {messages.map(message => (
-        <div key={message.id} className="whitespace-pre-wrap mb-4">
-          {message.role === 'user' ? 'User: ' : 'AI: '}
+        <div key={message.id} className="whitespace-pre-wrap mb-4 ">
+          {message.role === 'user' ? 'You: ' : 'AI: '}
           {message.parts.map((part, i) => {
             switch (part.type) {
-              case 'text':
-                return <div key={`${message.id}-${i}`}>{part.text}</div>;
+            case 'text':
+                return <div className="text-gray-100 bg-transparent-2 p-2 rounded" 
+                key={`${message.id}-${i}`}>{part.text}</div>;
+
+            case 'file':
+                return (
+                  <img
+                    key={`${message.id}-${i}`}
+                    src={part.url}
+                    alt="Generated image"
+                    className="my-4 rounded-lg shadow-md"
+                  />
+                );
             }
           })}
         </div>
@@ -37,10 +48,12 @@ export default function Chat({
           if (!input.trim()) return;
           sendMessage({ text: input });
           setInput('');
+
         }}
       >
         <input
-          className="fixed bottom-0 w-full max-w-md p-2 mb-8 border border-zinc-300 rounded shadow-xl text-black"
+          className=" mx-auto mx-24 bottom-0 w-full max-w-md p-2 my-8 border border-zinc-300 rounded 
+          shadow-xl text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-800"
           value={input}
           placeholder="Say something..."
           onChange={e => setInput(e.currentTarget.value)}
