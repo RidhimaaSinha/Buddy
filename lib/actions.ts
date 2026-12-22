@@ -1,30 +1,24 @@
 'use server';
-
+import {AuthError} from 'next-auth';
 import bcrypt from 'bcryptjs';
 import { connectDB } from './mongodb';
 import { UserModel } from '@/models/User';
-import {AuthError} from 'next-auth';
-import { signIn } from 'next-auth/react';
+//import { signIn } from 'next-auth/react';
+import {signIn, signOut} from './auth'
 
 export async function login(_error: string, formData: FormData) {
-    try {
-        // Use the signIn function from next-auth to authenticate the user with credentials
-        await signIn('credentials', {
-            email: String(formData.get('email')).trim().toLowerCase(),
-            password: String(formData.get('password')),
-            redirect: false, // Prevent automatic redirection after login
-        });
-    } 
-    catch (error) {
-        if (error instanceof AuthError) {
-            return 'Invalid credentials';
-        } else {
-            throw new Error('An error occurred during login');
-        }
-    }
-    return '';
+  try {
+    await signIn('credentials', {
+      email: formData.get('email'),
+      password: formData.get('password'),
+      redirectTo: '/',
+    });
+  } catch (error) {
+    if (error instanceof AuthError) return 'Invalid credentials';
+    throw error; // original error wapas throw karo, isi mein redirect hota hai
+  }
+  return '';
 }
-
 
 export async function signup(_error: string, formData: FormData) {
     const email = String(formData.get('email')).trim().toLowerCase();
@@ -43,4 +37,8 @@ export async function signup(_error: string, formData: FormData) {
     passwordHash: await bcrypt.hash(password, 10),
   });
   return login('', formData); // Automatically log in the user after signup
+}
+
+export async function logout() {
+    await signOut({ redirectTo: '/login' }); // Prevent automatic redirection after logout
 }

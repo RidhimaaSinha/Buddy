@@ -3,6 +3,7 @@
 import { useChat } from '@ai-sdk/react';
 import type { UIMessage } from 'ai';
 import { useState } from 'react';
+import { logout } from '@/lib/actions';
 
 export default function Chat({
   id,
@@ -19,6 +20,11 @@ export default function Chat({
 
   return (
     <div className="flex flex-col w-full max-w-xl py-32 mx-auto px-16 stretch relative">
+      
+        <form action={logout} className="fixed top-4 right-4">
+          <button className="border rounded px-3 py-1">Logout</button>
+        </form>
+
       {messages.map((message, index) => (
         <div key={message.id || `msg-${index}`} className="whitespace-pre-wrap mb-4 ">
           {message.role === 'user' ? 'You: ' : 'AI: '}

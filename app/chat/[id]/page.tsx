@@ -3,13 +3,23 @@ import { io } from 'next/cache';
 import {ChatModel} from '@/models/Chat';
 import Chat from '@/components/Chat';
 import {Suspense} from 'react';
+import {redirect} from 'next/navigation';
+import {auth} from '@/lib/auth';
 
 async function ChatLoader({ params }: { params: Promise<{ id: string }> }) {
     // Wait for the params to resolve and extract the id
   const { id } = await params;
   await io();
+
+  const session = await auth();
+  if (!session?.user) redirect('/login');
+
   await connectDB();
   const chat = await ChatModel.findById(id).lean();
+
+  // If chat exists and the userId of the chat does not match the id of the logged-in user,
+  //  redirect to the home page.
+  if (chat && chat.userId !== session.user.id) redirect('/');
   const initialMsgs = chat ? JSON.parse(JSON.stringify(chat.messages)) : [];
 
   return <Chat id={id} initialMessages={initialMsgs} />;
