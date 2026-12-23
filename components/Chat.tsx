@@ -14,7 +14,7 @@ export default function Chat({ id, initialMessages }: {
   const [input, setInput] = useState('');
 
   const router = useRouter(); // Get the router instance for navigation
-  const { messages, sendMessage, regenerate, status } = useChat({
+  const { messages, sendMessage, regenerate, status , error} = useChat({
     id,
     messages: initialMessages,
     onFinish: () => router.refresh(), // Refresh the page after sending a message to 
@@ -50,6 +50,8 @@ export default function Chat({ id, initialMessages }: {
           })}
         </div>
       ))}
+
+      {error && <p className="text-red-500 mb-2">{error.message}</p>}
 
       {/* Show the "Regenerate" button only if there are messages and the status is either 'ready' or 'error'. */}
     {messages.length > 0 && (status === 'ready' || status === 'error') && (

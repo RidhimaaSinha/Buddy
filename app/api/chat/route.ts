@@ -13,6 +13,7 @@ import { connectDB } from '@/lib/mongodb';
 import { saveChat } from '@/lib/chatSave';
 import { auth } from '@/lib/auth';
 import { ChatModel } from '@/models/Chat';
+import { ChatLimit } from '@/lib/rateLimit';
 
 export async function POST(req: Request) {
   const { messages, id }: { messages: UIMessage[], id: string } = await req.json();
@@ -25,6 +26,11 @@ export async function POST(req: Request) {
   const chat = await ChatModel.findById(id).lean();
   if (chat && chat.userId !== userId) {
     return new Response('Forbidden', { status: 403 });
+  }
+
+  const allowed = await ChatLimit(userId);
+  if (!allowed) {
+    return new Response('Rate limit exceeded...Please try again later.', { status: 429 });
   }
 
   const result = streamText({
@@ -40,6 +46,16 @@ export async function POST(req: Request) {
         prefix: 'msg',
         size: 16,
       }),
+
+      // useful for tracking token usage 
+      messageMetadata: ({ part }) => {
+      if (part.type === 'finish') {
+        return {
+          inputTokens: part.totalUsage.inputTokens,
+          outputTokens: part.totalUsage.outputTokens,
+        };
+      }
+    },
       onEnd: async ({ messages }) => {await saveChat({id, userId, messages}); },
     }),
   });
