@@ -4,18 +4,21 @@ import { useChat } from '@ai-sdk/react';
 import type { UIMessage } from 'ai';
 import { useState } from 'react';
 import { logout } from '@/lib/actions';
+import {useRouter} from 'next/navigation';
 
-export default function Chat({
-  id,
-  initialMessages,
-}: {
+
+export default function Chat({ id, initialMessages }: {
   id: string;
   initialMessages: UIMessage[];
 }) {
   const [input, setInput] = useState('');
+
+  const router = useRouter(); // Get the router instance for navigation
   const { messages, sendMessage } = useChat({
     id,
     messages: initialMessages,
+    onFinish: () => router.refresh(), // Refresh the page after sending a message to 
+    // update the chat list in the sidebar
   });
 
   return (
@@ -49,17 +52,14 @@ export default function Chat({
       ))}
 
       <form
-        onSubmit={e => {
-          e.preventDefault();
+        onSubmit={e => { e.preventDefault();
           if (!input.trim()) return;
           sendMessage({ text: input });
           setInput('');
-
         }}
       >
-        <input
-          className=" mx-auto mx-24 bottom-0 w-full max-w-md p-2 my-8 border border-zinc-300 rounded 
-          shadow-xl text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-800"
+        <input className=" mx-auto mx-24 bottom-0 w-full max-w-md p-2 my-8 border border-zinc-300
+         rounded shadow-xl text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-800"
           value={input}
           placeholder="Say something..."
           onChange={e => setInput(e.currentTarget.value)}

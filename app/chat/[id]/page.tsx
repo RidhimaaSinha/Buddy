@@ -5,6 +5,7 @@ import Chat from '@/components/Chat';
 import {Suspense} from 'react';
 import {redirect} from 'next/navigation';
 import {auth} from '@/lib/auth';
+import Sidebar from '@/components/Sidebar';
 
 async function ChatLoader({ params }: { params: Promise<{ id: string }> }) {
     // Wait for the params to resolve and extract the id
@@ -22,7 +23,14 @@ async function ChatLoader({ params }: { params: Promise<{ id: string }> }) {
   if (chat && chat.userId !== session.user.id) redirect('/');
   const initialMsgs = chat ? JSON.parse(JSON.stringify(chat.messages)) : [];
 
-  return <Chat id={id} initialMessages={initialMsgs} />;
+  return (
+  <div className="flex">
+    <Sidebar userId={session.user.id!} activeId={id} />
+    <div className="flex-1">
+      <Chat key={id} id={id} initialMessages={initialMsgs} />
+    </div>
+  </div>
+);
 }
 
 //suspense is used to show a loading state while the chat is being fetched from the database. 

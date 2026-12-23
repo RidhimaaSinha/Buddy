@@ -5,6 +5,7 @@ import { connectDB } from './mongodb';
 import { UserModel } from '@/models/User';
 //import { signIn } from 'next-auth/react';
 import {signIn, signOut} from './auth'
+import { redirect } from 'next/navigation';
 
 export async function login(_error: string, formData: FormData) {
   try {
@@ -41,4 +42,8 @@ export async function signup(_error: string, formData: FormData) {
 
 export async function logout() {
     await signOut({ redirectTo: '/login' }); // Prevent automatic redirection after logout
+}
+
+export async function newChat() {
+  redirect(`/chat/${crypto.randomUUID()}`);
 }
