@@ -1,9 +1,9 @@
-//'use client'     --> dont use because we are using server actions in this component, 
-// so it should be a server component
+
 import Link from 'next/link';
 import {connectDB} from '@/lib/mongodb';
 import {ChatModel} from '@/models/Chat';
 import {newChat} from '@/lib/actions';
+import ChatItem from './ChatItem';
 
 export default async function Sidebar({ userId, activeId}: {
     userId: string;
@@ -21,11 +21,12 @@ export default async function Sidebar({ userId, activeId}: {
             </form>
 
             {chats.map((chat) => (
-                <Link key={chat._id} href={`/chat/${chat._id}`} 
-                className= {`block truncate rounded p-2 ${chat._id === activeId ? 'bg-zinc-500/20' : ''}`}
-                >
-                    {chat.title}
-                </Link>
+                <ChatItem
+                    key={chat._id}
+                    id={chat._id}
+                    title={chat.title}
+                    active={chat._id === activeId}
+                />
             ))}
         </aside>
     )

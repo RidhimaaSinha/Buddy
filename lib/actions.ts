@@ -6,6 +6,9 @@ import { UserModel } from '@/models/User';
 //import { signIn } from 'next-auth/react';
 import {signIn, signOut} from './auth'
 import { redirect } from 'next/navigation';
+import {refresh} from 'next/cache';
+import {auth} from './auth';
+import { ChatModel } from '@/models/Chat';
 
 export async function login(_error: string, formData: FormData) {
   try {
@@ -32,7 +35,6 @@ export async function signup(_error: string, formData: FormData) {
   if (await UserModel.exists({ email })) {
     return 'User already exists';
   }
-
   await UserModel.create({
     email,
     passwordHash: await bcrypt.hash(password, 10),
@@ -46,4 +48,27 @@ export async function logout() {
 
 export async function newChat() {
   redirect(`/chat/${crypto.randomUUID()}`);
+}
+
+export async function renameChat(id:string, title: string) {
+  const session = await auth();
+  if(!session?.user?.id || !title.trim()) return;
+
+  await connectDB();
+  await ChatModel.updateOne(
+    { _id: id, userId: session.user.id },
+    { title: title.trim().slice(0, 50) },
+    { timestamps: false }
+  );
+  refresh(); // Refresh to reflect the updated chat title in sidebar
+}
+
+export async function deleteChat(id: string, isActive: boolean) {
+  const session = await auth();
+  if (!session?.user?.id) return;
+
+  await connectDB();
+  await ChatModel.deleteOne({ _id: id, userId: session.user.id });
+  if (isActive) redirect('/');
+  refresh();
 }
