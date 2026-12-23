@@ -1,14 +1,15 @@
-import {connectDB} from '@/lib/mongodb';
+import { connectDB } from '@/lib/mongodb';
 import { io } from 'next/cache';
-import {ChatModel} from '@/models/Chat';
+import { ChatModel } from '@/models/Chat';
 import Chat from '@/components/Chat';
-import {Suspense} from 'react';
-import {redirect} from 'next/navigation';
-import {auth} from '@/lib/auth';
+import { Suspense } from 'react';
+import { redirect } from 'next/navigation';
+import { auth } from '@/lib/auth';
 import Sidebar from '@/components/Sidebar';
+import SidebarShell from '@/components/SidebarShell';
 
 async function ChatLoader({ params }: { params: Promise<{ id: string }> }) {
-    // Wait for the params to resolve and extract the id
+  // Wait for the params to resolve and extract the id
   const { id } = await params;
   await io();
 
@@ -18,32 +19,32 @@ async function ChatLoader({ params }: { params: Promise<{ id: string }> }) {
   await connectDB();
   const chat = await ChatModel.findById(id).lean();
 
-  // If chat exists and the userId of the chat does not match the id of the logged-in user,
-  //  redirect to the home page.
+  // Redirect home if this chat belongs to another user
   if (chat && chat.userId !== session.user.id) redirect('/');
   const initialMsgs = chat ? JSON.parse(JSON.stringify(chat.messages)) : [];
 
   return (
-  <div className="flex">
-    <Sidebar userId={session.user.id!} activeId={id} />
-    <div className="flex-1">
-      <Chat key={id} id={id} initialMessages={initialMsgs} />
+    <div className="flex h-dvh">
+      <SidebarShell>
+        <Sidebar userId={session.user.id!} activeId={id} />
+      </SidebarShell>
+      {/* min-w-0 stops long code blocks from stretching the page */}
+      <div className="min-w-0 flex-1">
+        <Chat key={id} id={id} initialMessages={initialMsgs} />
+      </div>
     </div>
-  </div>
-);
+  );
 }
 
-//suspense is used to show a loading state while the chat is being fetched from the database. 
-// Once the chat is loaded, it will render the Chat component with the initial messages.
+// Suspense shows a loading state while the chat is fetched from the database
 export default function ChatPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="p-8">Loading chat...</div>}>
+    <Suspense fallback={<div className="p-8 text-muted">Loading chat...</div>}>
       <ChatLoader params={params} />
     </Suspense>
   );
 }
-
