@@ -13,10 +13,10 @@ export default function AuthLayout({
       {/* Landing page section */}
       <section className="flex flex-col items-center justify-center gap-8 px-6 py-10 lg:border-r lg:border-line">
         <div className="w-full max-w-md">
-          <h2 className="font-display text-4xl font-bold leading-tight lg:text-5xl">
+          <h2 className="font-display text-4xl text-accent font-bold leading-tight lg:text-5xl">
             Ask anything. Watch the answer take shape.
           </h2>
-          <p className="mt-4 text-muted">
+          <p className="mt-4 text-muted italic">
             Your chats are saved, so you can pick up where you left off.
           </p>
         </div>

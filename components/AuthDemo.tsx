@@ -34,7 +34,6 @@ export default function AuthDemo() {
         reduced ? 0 : 30
       );
     } else if (!reduced) {
-      // thoda ruk ke agla sawaal
       timer = setTimeout(() => {
         setIndex((index + 1) % samples.length);
         setCount(0);
