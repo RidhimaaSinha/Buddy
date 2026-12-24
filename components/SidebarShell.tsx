@@ -31,7 +31,8 @@ export default function SidebarShell({ children }: { children: React.ReactNode }
         onSubmit={e => {
           if ((e.target as HTMLFormElement).dataset.closeDrawer) setOpen(false);
         }}
-        className={`fixed inset-y-0 left-0 z-30 flex w-72 shrink-0 flex-col border-r border-line bg-background transition-[translate,visibility] md:visible md:static md:w-64 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-72 shrink-0 flex-col border-r border-line bg-background transition-[translate,visibility] 
+          md:visible md:static md:w-64  md:bg-transparent md:translate-x-0 ${
           open ? 'translate-x-0' : 'invisible -translate-x-full'
         }`}
       >

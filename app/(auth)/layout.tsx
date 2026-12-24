@@ -1,3 +1,4 @@
+import Snowfall from '@/components/Snowfall';
 import AuthDemo from '@/components/AuthDemo';
 
 export default function AuthLayout({
@@ -5,6 +6,8 @@ export default function AuthLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <main className="grid min-h-dvh content-center lg:grid-cols-2 lg:content-stretch">
+      <Snowfall />
+
       {/* Form: for mobile on top and for desktop on right */}
       <section className="flex flex-col items-center justify-center gap-4 px-6 py-10 lg:order-2">
         {children}

@@ -38,6 +38,14 @@ body {
   color: var(--foreground);
 }
 
+/* Night-sky gradient: navy at the top, solid emerald for the lower 60% */
+body {
+  min-height: 100dvh;
+  /* Gradient painted directly on body, without a separate fixed layer */
+  background: linear-gradient(to bottom, #050a18 0%, var(--background) 50%);
+  color: var(--foreground);
+}
+
 /* Clear focus ring for keyboard navigation */
 :focus-visible {
   outline: 2px solid var(--accent);
