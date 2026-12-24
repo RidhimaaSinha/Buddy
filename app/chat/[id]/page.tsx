@@ -7,6 +7,7 @@ import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import Sidebar from '@/components/Sidebar';
 import SidebarShell from '@/components/SidebarShell';
+import ChatSkeleton from '@/components/ChatSkeleton';
 
 async function ChatLoader({ params }: { params: Promise<{ id: string }> }) {
   // Wait for the params to resolve and extract the id
@@ -43,7 +44,7 @@ export default function ChatPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="p-8 text-muted">Loading chat...</div>}>
+    <Suspense fallback={<ChatSkeleton />}>
       <ChatLoader params={params} />
     </Suspense>
   );
