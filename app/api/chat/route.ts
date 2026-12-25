@@ -14,6 +14,7 @@ import { saveChat } from '@/lib/chatSave';
 import { auth } from '@/lib/auth';
 import { ChatModel } from '@/models/Chat';
 import { ChatLimit } from '@/lib/rateLimit';
+import {UserModel} from '@/models/User';
 
 export async function POST(req: Request) {
   const { messages, id }: { messages: UIMessage[], id: string } = await req.json();
@@ -36,6 +37,15 @@ export async function POST(req: Request) {
   const result = streamText({
     model: groq(process.env.GROQ_MODEL!),
     messages: await convertToModelMessages(messages),
+    // useful for tracking token usage
+    onEnd: async ({ usage }) => {
+      await UserModel.findByIdAndUpdate(userId, {
+        $inc: {
+          inputTokens: usage.inputTokens ?? 0,
+          outputTokens: usage.outputTokens ?? 0,
+        },
+      });
+    },
   });
 
   return createUIMessageStreamResponse({

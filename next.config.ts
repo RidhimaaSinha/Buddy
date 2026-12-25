@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
+// Move the Next.js dev badge away from the profile icon
+devIndicators: { position: 'bottom-right' },
 };
 
 export default nextConfig;
