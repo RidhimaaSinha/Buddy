@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MY CHAT
 
-## Getting Started
+A streaming AI chat app with saved history, built with Next.js, Groq and MongoDB.
 
-First, run the development server:
+![Chat screen](docs/chat.png)
+
+## Features
+
+- Email and password login with private chats per user
+- Chat history with rename and delete
+- Stop, copy and regenerate replies
+- Rate limiting
+- Token usage and estimated cost per user
+- Responsive UI
+- 
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Next.js (App Router), TypeScript |
+| AI | Vercel AI SDK, Groq (`openai/gpt-oss-120b`) |
+| Database | MongoDB Atlas, Mongoose |
+| Auth | Auth.js |
+| Styling | Tailwind CSS, lucide-react |
+| Hosting | Vercel |
+
+## Getting started
+
+Requirements: Node.js 20.9 or later, a [Groq API key](https://console.groq.com) and a [MongoDB Atlas](https://www.mongodb.com/atlas) cluster.
+
+```bash
+git clone https://github.com/<your-username>/ai-chat-app.git
+cd ai-chat-app
+npm install
+```
+
+Create `.env.local` in the project root:
+
+```dotenv
+GROQ_API_KEY=your_groq_key
+GROQ_MODEL=openai/gpt-oss-120b
+MONGODB_URI=your_mongodb_connection_string
+AUTH_SECRET=your_random_secret
+```
+
+Generate a secret with `openssl rand -base64 32`, then start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+├── (auth)/              # Login and signup with a shared layout
+├── api/
+│   ├── auth/            # Auth.js route handler
+│   └── chat/            # Streaming chat endpoint
+├── chat/[id]/           # Chat page
+├── globals.css          # Theme colors
+├── layout.tsx
+└── page.tsx             # Redirects to login or the latest chat
+components/              # Chat, sidebar, profile and auth UI
+lib/                     # Auth, database, server actions, rate limiting
+models/                  # User, Chat and RateLimit schemas
+```
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The cost shown in the app is an estimate based on Groq list prices, which can change. 
