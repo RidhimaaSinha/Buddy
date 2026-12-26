@@ -7,12 +7,13 @@ A streaming AI chat app with saved history, built with Next.js, Groq and MongoDB
 ## Features
 
 - Email and password login with private chats per user
+- Real time streaming response
 - Chat history with rename and delete
 - Stop, copy and regenerate replies
 - Rate limiting
 - Token usage and estimated cost per user
 - Responsive UI
-- 
+  
 ## Tech stack
 
 | Area | Tools |
