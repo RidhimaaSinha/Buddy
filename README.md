@@ -1,18 +1,19 @@
-# MY CHAT
+# BUDDY
 
-A streaming AI chat app with saved history, built with Next.js, Groq and MongoDB.
+**Buddy** is a full-stack streaming AI chat application featuring persistent chat history and granular token analytics. Built with Next.js, Groq, and MongoDB.
 
 ![Chat screen](docs/chat.png)
 
-## Features
 
-- Email and password login with private chats per user
-- Real time streaming response
-- Chat history with rename and delete
-- Stop, copy and regenerate replies
-- Rate limiting
-- Token usage and estimated cost per user
-- Responsive UI
+## Key Features
+
+- **User Authentication & Privacy:** Secure email/password login ensuring isolated, private chat histories for every user.
+- **Real-Time Streaming:** Fast, token-by-token AI responses powered by Groq.
+- **Chat Management:** Full CRUD support to organize, rename, and delete past conversations.
+- **Interactive Controls:** Seamlessly stop generation mid-stream, copy responses, or regenerate replies.
+- **Usage & Cost Dashboard:** Per-user tracking of token consumption and estimated API costs.
+- **Built-in Protection:** Integrated rate limiting to prevent abuse and manage API quotas.
+- **Responsive Design:** Clean, adaptive interface optimized for both desktop and mobile devices.
   
 ## Tech stack
 
